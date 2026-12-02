@@ -180,7 +180,7 @@ jobs:
       (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') &&
       github.ref == format('refs/heads/{0}', github.event.repository.default_branch) &&
       contains(needs.*.result, 'failure')
-    runs-on: [self-hosted, light]
+    runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
       actions: read
