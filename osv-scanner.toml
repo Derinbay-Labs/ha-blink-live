@@ -10,3 +10,24 @@ version = "12.3.0"
 vulnerability.ignore = true
 effectiveUntil = 2026-12-31T00:00:00Z
 reason = "homeassistant==2026.10.4 (pinned by pytest-homeassistant-custom-component==0.13.375, latest) hard-pins Pillow==12.3.0; test-only; company#682"
+
+# Dated security exception (ha-blink-live#41). orjson 3.11.9 is hard-pinned by
+# homeassistant==2026.10.4, which is hard-pinned by pytest-homeassistant-custom-component==0.13.375
+# (the latest release on PyPI). Test-only: the integration ships only blinkpy. All three advisories
+# affect every orjson release through 3.13.0 (latest); none has a fixed version.
+# Ignored per advisory, so any new orjson advisory still fails the audit.
+# Removal condition: an orjson release fixes them and Renovate bumps the plugin to a build whose HA pins it.
+[[IgnoredVulns]]
+id = "PYSEC-2026-4403"
+ignoreUntil = 2027-01-31T00:00:00Z
+reason = "orjson hash-collision key substitution; no fixed release (<=3.13.0 affected); test-only via homeassistant==2026.10.4 pin; ha-blink-live#41"
+
+[[IgnoredVulns]]
+id = "PYSEC-2026-4405"
+ignoreUntil = 2027-01-31T00:00:00Z
+reason = "orjson use-after-free on released memoryview; no fixed release (<=3.13.0 affected); test-only via homeassistant==2026.10.4 pin; ha-blink-live#41"
+
+[[IgnoredVulns]]
+id = "PYSEC-2026-4406"
+ignoreUntil = 2027-01-31T00:00:00Z
+reason = "orjson dumps() nested-array overflow; no fixed release (<=3.13.0 affected); test-only via homeassistant==2026.10.4 pin; ha-blink-live#41"
