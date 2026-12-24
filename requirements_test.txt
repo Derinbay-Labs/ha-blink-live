@@ -5,3 +5,6 @@ pytest-homeassistant-custom-component==0.13.375
 anyio>=4.14.2
 idna>=3.15
 certifi>=2026.10.18
+# habluetooth 10 drops util.recover_adapter, which the pinned Home Assistant test plugin still
+# patches in every test. Remove once that plugin follows a Home Assistant release on habluetooth 10.
+habluetooth<10
