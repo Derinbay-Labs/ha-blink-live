@@ -1,5 +1,7 @@
 PyTurboJPEG==2.6.1
-blinkpy==0.26.0
+# The version core's blink integration requires in Home Assistant stable (ADR 0001). Raised by hand,
+# together with the blinkpy minimum in manifest.json, when core stable moves; Renovate skips it.
+blinkpy==0.25.9
 pytest-homeassistant-custom-component==0.13.375
 # Minimum pins for transitives that osv-scanner resolves to vulnerable versions (company#682).
 anyio>=4.14.2
