@@ -13,6 +13,11 @@
       "automerge": true,
       "automergeType": "pr",
       "automergeStrategy": "squash"
+    },
+    {
+      "description": "blinkpy follows the pin of Home Assistant core's blink integration, never its own releases (ADR 0001, blinkpy pin rule; #48).",
+      "matchPackageNames": ["blinkpy"],
+      "enabled": false
     }
   ]
 }
