@@ -55,10 +55,11 @@ def _blink_camera(coordinator):
 
 def test_device_is_our_own(camera) -> None:
     """The entity sits on its own device, named after the camera, no via_device."""
-    info = camera.device_info
-    assert info["identifiers"] == {(DOMAIN, "G100")}
-    assert info["name"] == "Garden Live"
-    assert "via_device" not in info
+    assert camera.device_info.as_dict() == {
+        "identifiers": {(DOMAIN, "G100")},
+        "name": "Garden Live",
+        "manufacturer": "Blink",
+    }
     assert camera.unique_id == "G100-live"
 
 
