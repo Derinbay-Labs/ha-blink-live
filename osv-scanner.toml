@@ -1,33 +1,32 @@
-# Dated security exception (company#682, CEO approval 2026-11-16).
-# Pillow 12.3.0 is hard-pinned by homeassistant==2026.10.4, which is hard-pinned by
-# pytest-homeassistant-custom-component==0.13.375 (the latest release on PyPI).
-# Test-only dependency: it never ships in the integration.
-# Removal condition: Renovate bumps the plugin to a build whose HA pins Pillow >= 13.0.0.
-[[PackageOverrides]]
-name = "pillow"
-ecosystem = "PyPI"
-version = "12.3.0"
-vulnerability.ignore = true
-effectiveUntil = 2026-12-31T00:00:00Z
-reason = "homeassistant==2026.10.4 (pinned by pytest-homeassistant-custom-component==0.13.375, latest) hard-pins Pillow==12.3.0; test-only; company#682"
-
-# Dated security exception (ha-blink-live#41). orjson 3.11.9 is hard-pinned by
-# homeassistant==2026.10.4, which is hard-pinned by pytest-homeassistant-custom-component==0.13.375
-# (the latest release on PyPI). Test-only: the integration ships only blinkpy. All three advisories
-# affect every orjson release through 3.13.0 (latest); none has a fixed version.
+# Dated security exception (ha-blink-live#42). orjson 3.13.0 is hard-pinned by homeassistant==2026.12.4, which is
+# hard-pinned by pytest-homeassistant==2026.12.4. Test-only: the integration ships only blinkpy. All
+# three advisories affect orjson 3.13.0, the latest release; none has a fixed version.
 # Ignored per advisory, so any new orjson advisory still fails the audit.
 # Removal condition: an orjson release fixes them and Renovate bumps the plugin to a build whose HA pins it.
 [[IgnoredVulns]]
 id = "PYSEC-2026-4403"
 ignoreUntil = 2027-01-31T00:00:00Z
-reason = "orjson hash-collision key substitution; no fixed release (<=3.13.0 affected); test-only via homeassistant==2026.10.4 pin; ha-blink-live#41"
+reason = "orjson hash-collision key substitution; no fixed release (3.13.0 affected); test-only via homeassistant==2026.12.4 pin; ha-blink-live#42"
 
 [[IgnoredVulns]]
 id = "PYSEC-2026-4405"
 ignoreUntil = 2027-01-31T00:00:00Z
-reason = "orjson use-after-free on released memoryview; no fixed release (<=3.13.0 affected); test-only via homeassistant==2026.10.4 pin; ha-blink-live#41"
+reason = "orjson use-after-free on released memoryview; no fixed release (3.13.0 affected); test-only via homeassistant==2026.12.4 pin; ha-blink-live#42"
 
 [[IgnoredVulns]]
 id = "PYSEC-2026-4406"
 ignoreUntil = 2027-01-31T00:00:00Z
-reason = "orjson dumps() nested-array overflow; no fixed release (<=3.13.0 affected); test-only via homeassistant==2026.10.4 pin; ha-blink-live#41"
+reason = "orjson dumps() nested-array overflow; no fixed release (3.13.0 affected); test-only via homeassistant==2026.12.4 pin; ha-blink-live#42"
+
+# Dated security exception (ha-blink-live#54). Same test-only pins as above: Pillow 13.0.0 and
+# orjson 3.13.0 are the latest releases and neither advisory has a fixed version.
+# Removal condition: a fixed release ships and Renovate bumps the plugin to a build whose HA pins it.
+[[IgnoredVulns]]
+id = "PYSEC-2026-4404"
+ignoreUntil = 2027-01-31T00:00:00Z
+reason = "orjson dumps() string-then-number overflow; no fixed release (3.13.0 affected); test-only via homeassistant==2026.12.4 pin; ha-blink-live#54"
+
+[[IgnoredVulns]]
+id = "GHSA-rr9w-vmjp-9cg9"
+ignoreUntil = 2027-01-31T00:00:00Z
+reason = "Pillow ImageMath hardware exception; no fixed release (13.0.0 affected); test-only via homeassistant==2026.12.4 pin; ha-blink-live#54"

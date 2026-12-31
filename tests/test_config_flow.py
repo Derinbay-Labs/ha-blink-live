@@ -11,7 +11,7 @@ from aiohttp import ClientError
 from blinkpy.auth import BlinkTwoFARequiredError
 from blinkpy.blinkpy import Blink
 import pytest
-from pytest_homeassistant_custom_component.common import MockConfigEntry
+from pytest_homeassistant.common import MockConfigEntry
 
 from custom_components.blink_live.const import CONF_CAMERAS, DOMAIN, ENTRY_DATA_KEYS
 from homeassistant import config_entries
